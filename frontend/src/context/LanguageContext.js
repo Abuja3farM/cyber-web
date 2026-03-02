@@ -8,6 +8,7 @@ const translations = {
     appName: "CyberTools",
     login: "Login",
     logout: "Logout",
+    register: "Register",
     username: "Username",
     password: "Password",
     email: "Email",
@@ -23,12 +24,37 @@ const translations = {
     success: "Success",
     error: "Error",
     confirm: "Confirm",
+    back: "Back",
+    view: "View",
+    close: "Close",
+    all: "All",
+    filter: "Filter",
+    clear: "Clear",
     
-    // Login Page
+    // Auth
     welcomeBack: "Welcome Back",
     loginSubtitle: "Access your cyber arsenal",
     loginButton: "Access Terminal",
     invalidCredentials: "Invalid credentials",
+    createAccount: "Create Account",
+    alreadyHaveAccount: "Already have an account?",
+    dontHaveAccount: "Don't have an account?",
+    registerSuccess: "Registration successful",
+    
+    // Profile
+    profile: "Profile",
+    changePassword: "Change Password",
+    currentPassword: "Current Password",
+    newPassword: "New Password",
+    confirmPassword: "Confirm Password",
+    passwordChanged: "Password changed successfully",
+    profileUpdated: "Profile updated successfully",
+    
+    // Notifications
+    notifications: "Notifications",
+    markAsRead: "Mark as read",
+    markAllRead: "Mark all as read",
+    noNotifications: "No notifications",
     
     // Admin Dashboard
     adminDashboard: "Admin Dashboard",
@@ -39,6 +65,10 @@ const translations = {
     totalProducts: "Total Products",
     createUser: "Create User",
     createProduct: "Create Product",
+    accessRequests: "Access Requests",
+    activityLogs: "Activity Logs",
+    courses: "Courses",
+    blog: "Blog",
     
     // User Form
     role: "Role",
@@ -76,6 +106,48 @@ const translations = {
     contactAdmin: "Contact your administrator to get access to tools",
     download: "Download",
     accessTool: "Access Tool",
+    requestAccess: "Request Access",
+    catalog: "Catalog",
+    
+    // Access Requests
+    myRequests: "My Requests",
+    pending: "Pending",
+    approved: "Approved",
+    rejected: "Rejected",
+    requestSent: "Access request sent",
+    alreadyRequested: "Already requested",
+    alreadyHaveAccess: "You already have access",
+    approve: "Approve",
+    reject: "Reject",
+    
+    // Activity Logs
+    action: "Action",
+    details: "Details",
+    timestamp: "Timestamp",
+    
+    // Courses
+    createCourse: "Create Course",
+    courseTitle: "Course Title",
+    courseTitleAr: "Course Title (Arabic)",
+    content: "Content",
+    contentAr: "Content (Arabic)",
+    videoUrl: "Video URL",
+    duration: "Duration",
+    level: "Level",
+    beginner: "Beginner",
+    intermediate: "Intermediate",
+    advanced: "Advanced",
+    startLearning: "Start Learning",
+    
+    // Blog
+    createPost: "Create Post",
+    postTitle: "Post Title",
+    postTitleAr: "Post Title (Arabic)",
+    summary: "Summary",
+    summaryAr: "Summary (Arabic)",
+    tags: "Tags",
+    author: "Author",
+    readMore: "Read More",
     
     // Categories
     penetrationTesting: "Penetration Testing",
@@ -104,6 +176,7 @@ const translations = {
     appName: "أدوات سيبرانية",
     login: "تسجيل الدخول",
     logout: "تسجيل الخروج",
+    register: "إنشاء حساب",
     username: "اسم المستخدم",
     password: "كلمة المرور",
     email: "البريد الإلكتروني",
@@ -119,12 +192,37 @@ const translations = {
     success: "نجح",
     error: "خطأ",
     confirm: "تأكيد",
+    back: "رجوع",
+    view: "عرض",
+    close: "إغلاق",
+    all: "الكل",
+    filter: "تصفية",
+    clear: "مسح",
     
-    // Login Page
+    // Auth
     welcomeBack: "مرحباً بعودتك",
     loginSubtitle: "الوصول إلى ترسانتك السيبرانية",
     loginButton: "دخول الطرفية",
     invalidCredentials: "بيانات الدخول غير صحيحة",
+    createAccount: "إنشاء حساب",
+    alreadyHaveAccount: "لديك حساب بالفعل؟",
+    dontHaveAccount: "ليس لديك حساب؟",
+    registerSuccess: "تم التسجيل بنجاح",
+    
+    // Profile
+    profile: "الملف الشخصي",
+    changePassword: "تغيير كلمة المرور",
+    currentPassword: "كلمة المرور الحالية",
+    newPassword: "كلمة المرور الجديدة",
+    confirmPassword: "تأكيد كلمة المرور",
+    passwordChanged: "تم تغيير كلمة المرور بنجاح",
+    profileUpdated: "تم تحديث الملف الشخصي بنجاح",
+    
+    // Notifications
+    notifications: "الإشعارات",
+    markAsRead: "تحديد كمقروء",
+    markAllRead: "تحديد الكل كمقروء",
+    noNotifications: "لا توجد إشعارات",
     
     // Admin Dashboard
     adminDashboard: "لوحة تحكم المدير",
@@ -135,6 +233,10 @@ const translations = {
     totalProducts: "إجمالي المنتجات",
     createUser: "إنشاء مستخدم",
     createProduct: "إنشاء منتج",
+    accessRequests: "طلبات الوصول",
+    activityLogs: "سجل النشاطات",
+    courses: "الدورات",
+    blog: "المدونة",
     
     // User Form
     role: "الدور",
@@ -172,6 +274,48 @@ const translations = {
     contactAdmin: "تواصل مع المدير للحصول على الأدوات",
     download: "تحميل",
     accessTool: "الوصول للأداة",
+    requestAccess: "طلب الوصول",
+    catalog: "الكتالوج",
+    
+    // Access Requests
+    myRequests: "طلباتي",
+    pending: "قيد الانتظار",
+    approved: "موافق عليه",
+    rejected: "مرفوض",
+    requestSent: "تم إرسال طلب الوصول",
+    alreadyRequested: "تم الطلب مسبقاً",
+    alreadyHaveAccess: "لديك صلاحية الوصول بالفعل",
+    approve: "موافقة",
+    reject: "رفض",
+    
+    // Activity Logs
+    action: "الإجراء",
+    details: "التفاصيل",
+    timestamp: "الوقت",
+    
+    // Courses
+    createCourse: "إنشاء دورة",
+    courseTitle: "عنوان الدورة",
+    courseTitleAr: "عنوان الدورة (عربي)",
+    content: "المحتوى",
+    contentAr: "المحتوى (عربي)",
+    videoUrl: "رابط الفيديو",
+    duration: "المدة",
+    level: "المستوى",
+    beginner: "مبتدئ",
+    intermediate: "متوسط",
+    advanced: "متقدم",
+    startLearning: "ابدأ التعلم",
+    
+    // Blog
+    createPost: "إنشاء مقال",
+    postTitle: "عنوان المقال",
+    postTitleAr: "عنوان المقال (عربي)",
+    summary: "الملخص",
+    summaryAr: "الملخص (عربي)",
+    tags: "الوسوم",
+    author: "الكاتب",
+    readMore: "اقرأ المزيد",
     
     // Categories
     penetrationTesting: "اختبار الاختراق",

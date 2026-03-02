@@ -1,14 +1,20 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
-import { Shield, Terminal, Loader2, Globe, AlertCircle } from 'lucide-react';
+import { Shield, Terminal, Loader2, Globe, AlertCircle, UserPlus } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
+import { toast } from 'sonner';
+import axios from 'axios';
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 export default function Login() {
+  const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -21,14 +27,28 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const user = await login(username, password);
-      if (user.role === 'admin') {
-        navigate('/admin');
+      if (isLogin) {
+        const user = await login(username, password);
+        if (user.role === 'admin') {
+          navigate('/admin');
+        } else {
+          navigate('/dashboard');
+        }
       } else {
+        // Register
+        const response = await axios.post(`${API}/auth/register`, {
+          username,
+          password,
+          email
+        });
+        localStorage.setItem('token', response.data.token);
+        axios.defaults.headers.common['Authorization'] = `Bearer ${response.data.token}`;
+        toast.success(t('registerSuccess'));
         navigate('/dashboard');
+        window.location.reload();
       }
     } catch (err) {
-      setError(t('invalidCredentials'));
+      setError(err.response?.data?.detail || t('invalidCredentials'));
     } finally {
       setLoading(false);
     }
@@ -36,13 +56,9 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-[#050505] cyber-grid relative overflow-hidden">
-      {/* Noise Overlay */}
       <div className="noise-overlay" />
-      
-      {/* Scanline Effect */}
       <div className="scanline" />
 
-      {/* Glow Effect */}
       <div 
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none"
         style={{
@@ -50,7 +66,6 @@ export default function Login() {
         }}
       />
 
-      {/* Language Toggle */}
       <div className="absolute top-4 right-4 z-20">
         <Button
           variant="ghost"
@@ -66,10 +81,8 @@ export default function Login() {
         </Button>
       </div>
 
-      {/* Main Content */}
       <div className="relative z-10 min-h-screen flex items-center justify-center px-4">
         <div className="w-full max-w-md">
-          {/* Logo */}
           <div className="flex flex-col items-center mb-12 fade-in">
             <div className="w-20 h-20 bg-[#00FF94] flex items-center justify-center mb-6 glow-green">
               <Shield className="w-10 h-10 text-black" />
@@ -83,12 +96,15 @@ export default function Login() {
             </p>
           </div>
 
-          {/* Login Form */}
           <div className="bg-[#0A0A0A] border border-[#222222] p-8 cyber-card fade-in stagger-1">
             <div className="flex items-center gap-2 mb-6 pb-4 border-b border-[#222222]">
-              <Terminal className="w-5 h-5 text-[#00FF94]" />
+              {isLogin ? (
+                <Terminal className="w-5 h-5 text-[#00FF94]" />
+              ) : (
+                <UserPlus className="w-5 h-5 text-[#00FF94]" />
+              )}
               <span className="font-mono text-xs text-gray-400 uppercase tracking-widest">
-                {t('welcomeBack')}
+                {isLogin ? t('welcomeBack') : t('createAccount')}
               </span>
             </div>
 
@@ -109,11 +125,28 @@ export default function Login() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="cyber-input h-12 px-4 rounded-none w-full"
-                  placeholder="admin"
+                  placeholder="username"
                   required
                   data-testid="username-input"
                 />
               </div>
+
+              {!isLogin && (
+                <div className="space-y-2">
+                  <label className="text-xs font-mono text-gray-400 uppercase tracking-widest">
+                    {t('email')}
+                  </label>
+                  <Input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="cyber-input h-12 px-4 rounded-none w-full"
+                    placeholder="email@example.com"
+                    required
+                    data-testid="email-input"
+                  />
+                </div>
+              )}
 
               <div className="space-y-2">
                 <label className="text-xs font-mono text-gray-400 uppercase tracking-widest">
@@ -141,16 +174,21 @@ export default function Login() {
                 ) : (
                   <>
                     <Terminal className="w-4 h-4 me-2" />
-                    {t('loginButton')}
+                    {isLogin ? t('loginButton') : t('register')}
                   </>
                 )}
               </Button>
             </form>
 
             <div className="mt-6 pt-4 border-t border-[#222222]">
-              <p className="text-xs font-mono text-gray-600 text-center">
-                &gt; {t('loginSubtitle')}_
-              </p>
+              <button
+                type="button"
+                onClick={() => { setIsLogin(!isLogin); setError(''); }}
+                className="text-sm font-mono text-[#00FF94] hover:underline w-full text-center"
+                data-testid="toggle-auth-mode"
+              >
+                {isLogin ? t('dontHaveAccount') : t('alreadyHaveAccount')}
+              </button>
             </div>
           </div>
         </div>

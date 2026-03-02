@@ -321,6 +321,357 @@ class CyberToolsAPITester:
             details = f"Products fetch failed: {response.status_code if response else 'No response'}"
         
         self.log_test("Get all products", success, details)
+    
+    def test_self_registration(self):
+        """Test self-registration functionality"""
+        print("\n🔍 Testing Self-Registration...")
+        
+        timestamp = datetime.now().strftime('%H%M%S%f')[:-3]
+        register_data = {
+            "username": f"newuser_{timestamp}",
+            "email": f"newuser_{timestamp}@example.com",
+            "password": "newpass123"
+        }
+        
+        response = self.make_request('POST', '/auth/register', register_data)
+        success = response and response.status_code == 200
+        
+        if success:
+            try:
+                data = response.json()
+                if 'token' in data and 'user' in data:
+                    details = f"User registered: {data['user']['username']}, Role: {data['user']['role']}"
+                else:
+                    success = False
+                    details = "Missing token or user in response"
+            except:
+                success = False
+                details = "Failed to parse registration response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+            if response:
+                try:
+                    error_data = response.json()
+                    details += f", Error: {error_data.get('detail', 'Unknown error')}"
+                except:
+                    pass
+        
+        self.log_test("Self-registration", success, details)
+        return success
+
+    def test_courses_management(self):
+        """Test course creation and management"""
+        print("\n🔍 Testing Course Management...")
+        
+        if not self.admin_token:
+            self.log_test("Course management", False, "No admin token available")
+            return False
+        
+        # Create a course
+        timestamp = datetime.now().strftime('%H%M%S%f')[:-3]
+        course_data = {
+            "title": f"Cybersecurity Basics {timestamp}",
+            "title_ar": f"أساسيات الأمان السيبراني {timestamp}",
+            "description": "Learn the fundamentals of cybersecurity",
+            "description_ar": "تعلم أساسيات الأمان السيبراني",
+            "content": "Course content here...",
+            "content_ar": "محتوى الدورة هنا...",
+            "category": "Security",
+            "category_ar": "الأمان",
+            "level": "beginner",
+            "duration": "2h 30m"
+        }
+        
+        response = self.make_request('POST', '/admin/courses', course_data, self.admin_token)
+        success = response and response.status_code in [200, 201]
+        
+        if success:
+            try:
+                data = response.json()
+                if 'id' in data:
+                    course_id = data['id']
+                    details = f"Course created: {data['title']} (ID: {course_id})"
+                    
+                    # Test getting all courses
+                    courses_response = self.make_request('GET', '/admin/courses', token=self.admin_token)
+                    if courses_response and courses_response.status_code == 200:
+                        courses_data = courses_response.json()
+                        details += f", Total courses: {len(courses_data)}"
+                    
+                else:
+                    success = False
+                    details = "Missing course ID in response"
+            except:
+                success = False
+                details = "Failed to parse course creation response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+            if response:
+                try:
+                    error_data = response.json()
+                    details += f", Error: {error_data.get('detail', 'Unknown error')}"
+                except:
+                    pass
+        
+        self.log_test("Course creation", success, details)
+        
+        # Test user access to courses
+        if self.user_token:
+            response = self.make_request('GET', '/courses', token=self.user_token)
+            success = response and response.status_code == 200
+            if success:
+                try:
+                    data = response.json()
+                    details = f"User can access {len(data)} courses"
+                except:
+                    success = False
+                    details = "Failed to parse user courses response"
+            else:
+                details = f"User courses access failed: {response.status_code if response else 'No response'}"
+            
+            self.log_test("User courses access", success, details)
+        
+        return success
+
+    def test_blog_management(self):
+        """Test blog post creation and management"""
+        print("\n🔍 Testing Blog Management...")
+        
+        if not self.admin_token:
+            self.log_test("Blog management", False, "No admin token available")
+            return False
+        
+        # Create a blog post
+        timestamp = datetime.now().strftime('%H%M%S%f')[:-3]
+        blog_data = {
+            "title": f"Latest Security Threats {timestamp}",
+            "title_ar": f"أحدث التهديدات الأمنية {timestamp}",
+            "summary": "Overview of current cybersecurity threats",
+            "summary_ar": "نظرة عامة على التهديدات الأمنية الحالية",
+            "content": "Detailed blog content here...",
+            "content_ar": "محتوى المدونة التفصيلي هنا...",
+            "category": "Threats",
+            "category_ar": "التهديدات",
+            "tags": ["security", "threats", "malware"]
+        }
+        
+        response = self.make_request('POST', '/admin/blog', blog_data, self.admin_token)
+        success = response and response.status_code in [200, 201]
+        
+        if success:
+            try:
+                data = response.json()
+                if 'id' in data:
+                    blog_id = data['id']
+                    details = f"Blog post created: {data['title']} (ID: {blog_id})"
+                    
+                    # Test getting all blog posts
+                    posts_response = self.make_request('GET', '/admin/blog', token=self.admin_token)
+                    if posts_response and posts_response.status_code == 200:
+                        posts_data = posts_response.json()
+                        details += f", Total posts: {len(posts_data)}"
+                    
+                else:
+                    success = False
+                    details = "Missing blog post ID in response"
+            except:
+                success = False
+                details = "Failed to parse blog creation response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+            if response:
+                try:
+                    error_data = response.json()
+                    details += f", Error: {error_data.get('detail', 'Unknown error')}"
+                except:
+                    pass
+        
+        self.log_test("Blog post creation", success, details)
+        
+        # Test public access to blog posts
+        response = self.make_request('GET', '/blog')
+        success = response and response.status_code == 200
+        if success:
+            try:
+                data = response.json()
+                details = f"Public can access {len(data)} blog posts"
+            except:
+                success = False
+                details = "Failed to parse public blog response"
+        else:
+            details = f"Public blog access failed: {response.status_code if response else 'No response'}"
+        
+        self.log_test("Public blog access", success, details)
+        
+        return success
+
+    def test_access_requests_system(self):
+        """Test access request system"""
+        print("\n🔍 Testing Access Requests System...")
+        
+        if not self.user_token or not self.test_product_id:
+            self.log_test("Access requests", False, "Missing user token or product ID")
+            return False
+        
+        # Create an access request
+        request_data = {
+            "product_id": self.test_product_id,
+            "message": "I need access to this tool for penetration testing"
+        }
+        
+        response = self.make_request('POST', '/access-requests', request_data, self.user_token)
+        success = response and response.status_code in [200, 201]
+        
+        if success:
+            try:
+                data = response.json()
+                if 'id' in data:
+                    request_id = data['id']
+                    details = f"Access request created: {request_id}, Status: {data['status']}"
+                else:
+                    success = False
+                    details = "Missing request ID in response"
+            except:
+                success = False
+                details = "Failed to parse access request response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+            if response:
+                try:
+                    error_data = response.json()
+                    details += f", Error: {error_data.get('detail', 'Unknown error')}"
+                except:
+                    pass
+        
+        self.log_test("Create access request", success, details)
+        
+        # Test admin can view access requests
+        if self.admin_token:
+            response = self.make_request('GET', '/admin/access-requests', token=self.admin_token)
+            success = response and response.status_code == 200
+            if success:
+                try:
+                    data = response.json()
+                    details = f"Admin can view {len(data)} access requests"
+                except:
+                    success = False
+                    details = "Failed to parse admin access requests response"
+            else:
+                details = f"Admin access requests failed: {response.status_code if response else 'No response'}"
+            
+            self.log_test("Admin view access requests", success, details)
+        
+        return success
+
+    def test_activity_logs(self):
+        """Test activity logs functionality"""
+        print("\n🔍 Testing Activity Logs...")
+        
+        if not self.admin_token:
+            self.log_test("Activity logs", False, "No admin token available")
+            return False
+        
+        response = self.make_request('GET', '/admin/activity-logs?limit=10', token=self.admin_token)
+        success = response and response.status_code == 200
+        
+        if success:
+            try:
+                data = response.json()
+                details = f"Found {len(data)} activity log entries"
+                # Verify log structure
+                if data and len(data) > 0:
+                    log_entry = data[0]
+                    required_fields = ['id', 'user_id', 'username', 'action', 'details', 'created_at']
+                    missing_fields = [field for field in required_fields if field not in log_entry]
+                    if missing_fields:
+                        success = False
+                        details += f", Missing fields: {missing_fields}"
+                    else:
+                        details += f", Log structure valid"
+            except:
+                success = False
+                details = "Failed to parse activity logs response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+        
+        self.log_test("Activity logs", success, details)
+        return success
+
+    def test_profile_management(self):
+        """Test profile and password change functionality"""
+        print("\n🔍 Testing Profile Management...")
+        
+        if not self.user_token:
+            self.log_test("Profile management", False, "No user token available")
+            return False
+        
+        # Test getting current user profile
+        response = self.make_request('GET', '/auth/me', token=self.user_token)
+        success = response and response.status_code == 200
+        
+        if success:
+            try:
+                data = response.json()
+                details = f"Profile retrieved for user: {data.get('username', 'Unknown')}"
+            except:
+                success = False
+                details = "Failed to parse profile response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+        
+        self.log_test("Get user profile", success, details)
+        
+        # Test password change
+        password_data = {
+            "current_password": "testpass123",
+            "new_password": "newtestpass123"
+        }
+        
+        response = self.make_request('POST', '/profile/change-password', password_data, self.user_token)
+        success = response and response.status_code == 200
+        
+        if success:
+            try:
+                data = response.json()
+                details = f"Password changed: {data.get('message', 'Success')}"
+            except:
+                success = False
+                details = "Failed to parse password change response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+            if response:
+                try:
+                    error_data = response.json()
+                    details += f", Error: {error_data.get('detail', 'Unknown error')}"
+                except:
+                    pass
+        
+        self.log_test("Password change", success, details)
+        return success
+
+    def test_notifications(self):
+        """Test notifications functionality"""
+        print("\n🔍 Testing Notifications...")
+        
+        if not self.user_token:
+            self.log_test("Notifications", False, "No user token available")
+            return False
+        
+        response = self.make_request('GET', '/notifications', token=self.user_token)
+        success = response and response.status_code == 200
+        
+        if success:
+            try:
+                data = response.json()
+                details = f"User has {len(data)} notifications"
+            except:
+                success = False
+                details = "Failed to parse notifications response"
+        else:
+            details = f"Status: {response.status_code if response else 'No response'}"
+        
+        self.log_test("Get notifications", success, details)
+        return success
 
     def run_all_tests(self):
         """Run all backend API tests"""
@@ -338,6 +689,15 @@ class CyberToolsAPITester:
             self.test_assign_products()
             self.test_user_login_and_products()
             self.test_get_all_users_and_products()
+            
+            # Test new features
+            self.test_self_registration()
+            self.test_courses_management()
+            self.test_blog_management()
+            self.test_access_requests_system()
+            self.test_activity_logs()
+            self.test_profile_management()
+            self.test_notifications()
         
         # Final results
         print("\n" + "=" * 50)

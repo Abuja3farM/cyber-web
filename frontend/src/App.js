@@ -5,10 +5,12 @@ import { Toaster } from './components/ui/sonner';
 import Login from './pages/Login';
 import UserDashboard from './pages/UserDashboard';
 import AdminDashboard from './pages/AdminDashboard';
+import Profile from './pages/Profile';
+import CourseDetail from './pages/CourseDetail';
+import BlogDetail from './pages/BlogDetail';
 import { Loader2 } from 'lucide-react';
 import './App.css';
 
-// Protected Route Component
 function ProtectedRoute({ children, adminOnly = false }) {
   const { user, loading } = useAuth();
 
@@ -31,7 +33,6 @@ function ProtectedRoute({ children, adminOnly = false }) {
   return children;
 }
 
-// Auth Route - redirects if already logged in
 function AuthRoute({ children }) {
   const { user, loading } = useAuth();
 
@@ -77,6 +78,30 @@ function AppRoutes() {
         element={
           <ProtectedRoute adminOnly>
             <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/courses/:id"
+        element={
+          <ProtectedRoute>
+            <CourseDetail />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/blog/:id"
+        element={
+          <ProtectedRoute>
+            <BlogDetail />
           </ProtectedRoute>
         }
       />
