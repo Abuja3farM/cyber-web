@@ -1,0 +1,120 @@
+{
+  "design_system": {
+    "identity": "E1_Anti_AI_Designer",
+    "mission": "Create a high-contrast, 'Electric & Neon' cybersecurity platform that feels like a hacker's terminal but functions like a modern SaaS.",
+    "theme_strategy": "dark_mode_only",
+    "rtl_strategy": {
+      "active": true,
+      "method": "Use 'dir=rtl' on the root element for Arabic. Use logical properties (start/end) instead of left/right.",
+      "fonts": {
+        "en": "Outfit",
+        "ar": "Cairo"
+      }
+    }
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Outfit, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace",
+      "arabic": "Cairo, sans-serif"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-bold tracking-tighter",
+      "h2": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-semibold",
+      "body": "text-base md:text-lg leading-relaxed",
+      "mono_label": "text-xs md:text-sm font-mono tracking-widest uppercase text-cyber-green/80"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#050505",
+      "foreground": "#EDEDED",
+      "primary": "#00FF94",
+      "primary_foreground": "#000000",
+      "secondary": "#1A1A1A",
+      "secondary_foreground": "#FFFFFF",
+      "accent": "#00F0FF",
+      "accent_foreground": "#000000",
+      "destructive": "#FF3B30",
+      "border": "#333333",
+      "input": "#1A1A1A",
+      "ring": "#00FF94"
+    },
+    "gradients": {
+      "hero_glow": "radial-gradient(circle at 50% 50%, rgba(0, 255, 148, 0.15) 0%, rgba(5, 5, 5, 0) 70%)",
+      "card_hover": "linear-gradient(45deg, rgba(0, 255, 148, 0.05), transparent)"
+    },
+    "utility_classes": {
+      "bg_main": "bg-[#050505]",
+      "text_neon": "text-[#00FF94]",
+      "border_neon": "border-[#00FF94]",
+      "glow_neon": "shadow-[0_0_20px_rgba(0,255,148,0.3)]"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#00FF94] text-black hover:bg-[#00CC76] rounded-none font-bold uppercase tracking-wider transition-all duration-200 hover:shadow-[0_0_15px_rgba(0,255,148,0.4)]",
+      "secondary": "bg-transparent border border-[#333333] text-white hover:border-[#00FF94] hover:text-[#00FF94] rounded-none uppercase tracking-wider transition-all duration-200",
+      "ghost": "hover:bg-[#1A1A1A] text-gray-400 hover:text-white rounded-none"
+    },
+    "cards": {
+      "base": "bg-[#0A0A0A] border border-[#222222] rounded-none p-6 transition-all duration-300 hover:border-[#00FF94]/50 group relative overflow-hidden",
+      "content": "relative z-10",
+      "effect": "before:absolute before:inset-0 before:bg-gradient-to-br before:from-[#00FF94]/5 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300"
+    },
+    "inputs": {
+      "base": "bg-[#111111] border border-[#333333] text-white rounded-none focus:border-[#00FF94] focus:ring-1 focus:ring-[#00FF94] placeholder:text-gray-600 font-mono"
+    },
+    "badges": {
+      "base": "bg-[#00FF94]/10 text-[#00FF94] border border-[#00FF94]/20 rounded-none px-2 py-0.5 text-xs font-mono uppercase tracking-widest"
+    }
+  },
+  "layout_strategies": {
+    "dashboard": {
+      "grid": "grid grid-cols-1 md:grid-cols-12 gap-4 p-4 md:p-8",
+      "sidebar": "w-64 border-r border-[#222222] bg-[#050505] hidden md:flex flex-col h-screen sticky top-0",
+      "header": "h-16 border-b border-[#222222] bg-[#050505]/80 backdrop-blur-md sticky top-0 z-50 flex items-center justify-between px-4 md:px-8"
+    },
+    "marketing": {
+      "hero": "min-h-screen flex items-center justify-center relative overflow-hidden",
+      "grid": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 md:px-12 py-20"
+    }
+  },
+  "images": {
+    "hero_background": "https://images.unsplash.com/photo-1555963153-11ff60182d08?auto=format&fit=crop&q=80",
+    "abstract_tech": "https://images.unsplash.com/photo-1691435828932-911a7801adfb?auto=format&fit=crop&q=80",
+    "server_room": "https://images.unsplash.com/photo-1680992046626-418f7e910589?auto=format&fit=crop&q=80",
+    "hacker_mood": "https://images.unsplash.com/photo-1770159116807-9b2a7bb82294?auto=format&fit=crop&q=80"
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: Implement 'dir=rtl' toggle on the body tag based on language selection (AR/EN).",
+    "CRITICAL: Use the defined color palette variables for all custom CSS. Avoid hardcoding hex values in components.",
+    "CRITICAL: Do NOT use rounded corners greater than 'sm'. Keep the aesthetic sharp and technical.",
+    "CRITICAL: Use 'JetBrains Mono' for all data points, code snippets, and technical labels.",
+    "CRITICAL: Ensure high contrast text at all times. Use Accessibility checking tools if unsure.",
+    "CRITICAL: For Arabic text, ensure 'Cairo' font is loaded and applied.",
+    "CRITICAL: Implement a 'Glitch' effect on the main hero heading for the 'Cyber' feel.",
+    "CRITICAL: Dashboard cards must use the 'Bento' grid layout strategy defined in the spacing section.",
+    "CRITICAL: Do not use standard Shadcn cards. Strip them of 'rounded-xl' and 'shadow-sm'. Make them flat and bordered.",
+    "CRITICAL: Use 'lucide-react' for icons. In Arabic mode, flip directional icons (arrows, chevrons) using 'transform scale-x-[-1]'.",
+    "CRITICAL: Use standard <img> tag for images and do not use <Image /> component of Next.js",
+    "CRITICAL: Use 'grid-cols-1' for mobile layouts and scale up to 'grid-cols-12' for desktop dashboards."
+  ],
+  "universal_guidelines": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN"
+  ]
+}
