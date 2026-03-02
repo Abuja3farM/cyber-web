@@ -1,34 +1,140 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* CyberTools App Styles */
+
+/* Remove default centering */
+.App {
+  min-height: 100vh;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Custom Cyber Scrollbar */
+.cyber-scroll::-webkit-scrollbar {
+  width: 6px;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.cyber-scroll::-webkit-scrollbar-track {
+  background: #050505;
 }
 
-.App-link {
-    color: #61dafb;
+.cyber-scroll::-webkit-scrollbar-thumb {
+  background: #333333;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.cyber-scroll::-webkit-scrollbar-thumb:hover {
+  background: #00FF94;
+}
+
+/* Line Clamp Utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Pulse Animation for Status Indicator */
+@keyframes pulse-green {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Dialog Overlay */
+[data-radix-dialog-overlay] {
+  background-color: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(4px);
+}
+
+/* Select Content Styling */
+[data-radix-select-content] {
+  background-color: #0A0A0A !important;
+  border: 1px solid #222222 !important;
+  border-radius: 0 !important;
+}
+
+/* Checkbox Styling */
+[data-state="checked"] {
+  background-color: #00FF94 !important;
+  border-color: #00FF94 !important;
+}
+
+/* Tab Styling Override */
+[role="tablist"] {
+  background-color: #0A0A0A;
+}
+
+[role="tab"][data-state="active"] {
+  background-color: #00FF94;
+  color: #000000;
+}
+
+/* RTL Support for Icons */
+[dir="rtl"] .flip-icon {
+  transform: scaleX(-1);
+}
+
+/* Focus Visible Outline */
+:focus-visible {
+  outline: 2px solid #00FF94;
+  outline-offset: 2px;
+}
+
+/* Button Active State */
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Input Autofill Override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #EDEDED;
+  -webkit-box-shadow: 0 0 0px 1000px #111111 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Table Row Hover */
+.table-row-hover:hover {
+  background-color: #111111;
+}
+
+/* Card Skeleton Loading */
+.skeleton {
+  background: linear-gradient(90deg, #1A1A1A 25%, #222222 50%, #1A1A1A 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Toast Customization */
+[data-sonner-toast] {
+  border-radius: 0 !important;
+}
+
+/* Tooltip Styling */
+[data-radix-tooltip-content] {
+  background-color: #0A0A0A !important;
+  border: 1px solid #222222 !important;
+  border-radius: 0 !important;
+  color: #EDEDED !important;
 }
